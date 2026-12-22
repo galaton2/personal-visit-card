@@ -1,0 +1,292 @@
+/* ============================================================
+   styles.css — Сайт-визитка физического лица
+   Переменные, типографика, карточки, адаптив, доступность
+   ============================================================ */
+
+/* CSS-переменные (цвета, отступы, радиус, тень) */
+:root {
+  --bg-page: #ECF0F1;
+  --bg-card: #FFFFFF;
+  --text-main: #333333;
+  --text-heading: #2C3E50;
+  --accent: #E74C3C;
+  --text-muted: #777777;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+  --spacing: 20px;
+}
+
+/* Сброс и базовая модель коробки */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Центрирующий контейнер без горизонтальной прокрутки */
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 var(--spacing);
+  margin: 0 auto;
+}
+
+/* Типографика */
+h1,
+h2,
+h3,
+.section-title {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: var(--spacing);
+}
+
+p {
+  margin-bottom: var(--spacing);
+}
+
+/* Карточки и основные блоки */
+.card,
+#about,
+#contacts,
+#feedback-form,
+footer {
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--spacing);
+  margin-bottom: var(--spacing);
+}
+
+/* Первый экран */
+#hero {
+  text-align: center;
+  padding: var(--spacing) 0;
+}
+
+#hero h1 {
+  font-size: 36px;
+  margin-bottom: var(--spacing);
+}
+
+/* Ссылки и фокус */
+a {
+  color: var(--text-main);
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Социальные иконки */
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: var(--spacing);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text-main);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.social-link svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.social-link:hover,
+.social-link:focus {
+  color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Форма обратной связи */
+#feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+#feedback-form label {
+  font-size: 14px;
+  color: var(--text-main);
+  display: block;
+  margin-bottom: 4px;
+}
+
+#feedback-form input,
+#feedback-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#feedback-form input:focus,
+#feedback-form textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
+}
+
+#feedback-form .btn {
+  background-color: var(--text-heading);
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.2s ease;
+}
+
+#feedback-form .btn:hover,
+#feedback-form .btn:focus {
+  background-color: var(--accent);
+}
+
+/* Сообщения об успехе и ошибке */
+.feedback-message {
+  margin-top: var(--spacing);
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.feedback-message.success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #81c784;
+}
+
+.feedback-message.error {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #e57373;
+}
+
+/* Подвал с копирайтом */
+footer {
+  text-align: center;
+  margin-top: auto;
+}
+
+footer p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Адаптивность: мобильные 320–430 px, затем десктоп до 1920 px
+   ============================================================ */
+
+/* Базовый мобильный размер уже задан выше (320–430 px) */
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 1100px;
+    padding: 0 32px;
+  }
+
+  #hero h1 {
+    font-size: 40px;
+  }
+
+  #contacts {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing);
+  }
+
+  #feedback-form {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  footer {
+    padding: 32px 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1280px;
+  }
+
+  #hero h1 {
+    font-size: 44px;
+  }
+}
