@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алексей Сергеевич Петров — сайт-визитка</title>
+  <meta name="description" content="Персональная страница Алексея Сергеевича Петрова: информация о специалисте, контактные данные и форма обратной связи.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&family=Roboto:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <section id="hero" class="card">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Авторский знак" style="width:120px;height:120px;margin-bottom:var(--spacing);display:block;margin-left:auto;margin-right:auto;">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#2C3E50" stroke-width="8" stroke-linecap="round"/>
+        <path d="M 40 40 L 160 160 M 160 40 L 40 160" stroke="#2C3E50" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <circle cx="100" cy="100" r="14" fill="#E74C3C"/>
+      </svg>
+      <h1>Алексей Сергеевич Петров</h1>
+    </section>
+
+    <section id="about" class="card">
+      <h2>Обо мне</h2>
+      <p>Я занимаюсь разработкой пользовательских интерфейсов и архитектурой веб-приложений. Помогаю командам создавать надёжные и доступные цифровые продукты. В свободное время изучаю новые технологии и делюсь опытом в открытых проектах.</p>
+    </section>
+
+    <section id="contacts" class="card">
+      <h2>Контакты</h2>
+      <p>e-mail: <a href="mailto:example@domain.com">example@domain.com</a></p>
+      <p>телефон: <a href="tel:+79991234567">+7 999 123-45-67</a></p>
+      <div class="social-links">
+        <a href="https://t.me/alexpetrov" class="social-link" aria-label="Telegram">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5.275 4.756l8.126 3.432L19.466 3.695V13.68l-8.126 3.432-5.066-5.065V4.756z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/alexpetrov" class="social-link" aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 0h-14C6.477 0 0 6.484 0 14.491v4.913C0 21.515 6.484 24 14.491 24h-4.913v-9.386h3.397v-3.614c0-1.169-0.138-2.367-1.44-2.367-1.439 0-1.625 1.099-1.625 2.131v3.921h-3.379v-9.386H9v4.043c0-.619 0-1.239-0.008-1.747 0-2.054 0.957-3.508 2.72-3.508 1.43 0 2.388 0.887 2.388 2.275v4.474h3.504v-9.385C20 5.514 19 2 19 2z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://github.com/alexpetrov" class="social-link" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.2 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.195-1.552 3.2-1.23 3.2-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12.297c0-6.627-5.373-12-12-12z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <form id="feedback-form" class="card" novalidate>
+      <h2>Обратная связь</h2>
+      <label for="name">Имя</label>
+      <input type="text" id="name" name="name" required minlength="2" placeholder="Ваше имя">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" required placeholder="example@domain.com">
+      <label for="message">Сообщение</label>
+      <textarea id="message" name="message" rows="5" required placeholder="Напишите сообщение"></textarea>
+      <button type="submit" class="btn">Отправить</button>
+    </form>
+  </div>
+
+  <footer class="card">
+    <p>© 2025 Алексей Сергеевич Петров</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
